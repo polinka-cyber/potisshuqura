@@ -317,6 +317,11 @@ details a{display:block;color:inherit;padding:.25rem 0}
 .sun div{background:var(--bg);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem}
 .sun b{font:700 1.7rem var(--display);font-variant-numeric:tabular-nums;color:var(--title)}
 .sea{display:flex;flex-direction:column;gap:.4rem}
+.wxbox{display:flex;flex-direction:column;gap:.75rem;background:var(--card);border:2px solid var(--sea);border-radius:18px;padding:1rem;margin-bottom:1rem}
+.wxbox h3{margin:0;font-size:1.05rem;color:var(--title)}
+.wxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem}
+.wxgrid>div{background:var(--bg);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.wxgrid b{font:700 1.6rem var(--display);font-variant-numeric:tabular-nums;color:var(--title)}
 .sea div{display:grid;grid-template-columns:5.5rem 1fr 2.6rem;align-items:center;gap:.5rem;font-size:.9rem}
 .sea span.t{height:.9rem;border-radius:999px;background:var(--line);overflow:hidden;display:block}
 .sea i{display:block;height:100%;background:linear-gradient(90deg,#2f86a0,#e3813a)}
@@ -577,6 +582,7 @@ textarea.fb{min-height:8rem;resize:vertical}
       </div>
       <span class="meta" id="sunLen"></span>
     </div>
+    <div id="pageWx" class="wxbox"></div>
     <div class="item">
       <h3 id="seaH3"></h3>
       <div class="sea" id="seaBars"></div>
@@ -760,8 +766,8 @@ const I18N={
     dayLen:(h,m)=>`დღის ხანგრძლივობა: ${h} სთ ${m} წთ`,
     seaH3:'ზღვის საშუალო ტემპერატურა',
     seaNote:'საცურაო სეზონი დაახლოებით ივნისიდან ოქტომბრამდეა. მონაცემები მიახლოებითია.',
-    fcH3:'პროგნოზი',
-    fcNote:'ცოცხალი პროგნოზი ამ გვერდზე ვერ ჩანს. ქარი, ტალღები და ამინდი ნახეთ აქ:',
+    fcH3:'ქარი და ტალღები დეტალურად',
+    fcNote:'დამატებითი დეტალები:',
     windBtn:'ქარი და ტალღები',
     weatherBtn:'ამინდი ფოთში',
     fbH2:'დაგვიწერეთ',
@@ -907,8 +913,8 @@ const I18N={
     dayLen:(h,m)=>`Day length: ${h} h ${m} min`,
     seaH3:'Average sea temperature',
     seaNote:'The swimming season is roughly June to October. Figures are approximate.',
-    fcH3:'Forecast',
-    fcNote:'A live forecast cannot be shown on this page. See wind, waves and weather here:',
+    fcH3:'More on wind and waves',
+    fcNote:'Further details:',
     windBtn:'Wind and waves',
     weatherBtn:'Weather in Poti',
     fbH2:'Write to us',
@@ -1170,6 +1176,7 @@ function route(){
   const id=views.some(v=>v.id===h&&h!=='siaxleebi')?h:'mtavari';
   views.forEach(v=>v.hidden=v.id!==id);
   $('hero').hidden=$('sceneBox').hidden=id!=='mtavari';
+  if(Date.now()-wx.at>9e5)loadWx();
   scrollTo(0,0);
 }
 function todayStr(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()}
@@ -1271,7 +1278,51 @@ const seaT=[
   ['ივლისი','July',26],['აგვისტო','August',27],['სექტემბერი','September',25],
   ['ოქტომბერი','October',21],['ნოემბერი','November',17],['დეკემბერი','December',14]
 ];
+/* ცოცხალი ამინდი: Open-Meteo */
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=42.15&longitude=41.67&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&wind_speed_unit=ms&timezone=Asia%2FTbilisi';
+const SEA_URL='https://marine-api.open-meteo.com/v1/marine?latitude=42.15&longitude=41.62&current=sea_surface_temperature,wave_height&timezone=Asia%2FTbilisi';
+const wx={air:null,sea:null,done:false,at:0};
+async function getJson(u){const r=await fetch(u,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadWx(){
+  wx.at=Date.now();
+  const [a,m]=await Promise.allSettled([getJson(WX_URL),getJson(SEA_URL)]);
+  wx.air=a.status==='fulfilled'&&a.value.current&&a.value.daily?a.value:null;
+  wx.sea=m.status==='fulfilled'&&m.value.current?m.value.current:null;
+  wx.done=true;drawWxBoxes();
+}
+function skyName(c,en){
+  const g=c===0?0:c<=2?1:c===3?2:c<=48?3:c<=57?4:c<=67?5:c<=77?6:c<=82?7:c<=86?6:8;
+  return (en?['Clear','Partly cloudy','Overcast','Fog','Drizzle','Rain','Snow','Showers','Thunderstorm']
+    :['მოწმენდილი','ცვალებადი ღრუბლიანობა','მოღრუბლული','ნისლი','ჟინჟღლი','წვიმა','თოვლი','ხანმოკლე წვიმა','ელჭექი'])[g];
+}
+function drawWxBoxes(){
+  const en=lang==='en',now=new Date();
+  const num=v=>typeof v==='number'?Math.round(v):null;
+  const cell=(label,value,note)=>{const d=el('div');d.append(el('span','meta',label),el('b','',value));if(note)d.append(el('span','meta',note));return d};
+  const grid=cells=>{const g=el('div','wxgrid');g.append(...cells);return g};
+  for(const id of ['pageWx']){
+    const box=$(id);box.replaceChildren();
+    box.append(el('h3','',en?'Weather and sea in Poti':'ამინდი და ზღვა ფოთში'));
+    const now_=[],air=wx.air&&wx.air.current,sea=wx.sea&&num(wx.sea.sea_surface_temperature);
+    if(air&&num(air.temperature_2m)!==null)now_.push(cell(en?'Air now':'ჰაერი ახლა',num(air.temperature_2m)+'°',
+      skyName(air.weather_code,en)+' · '+(en?'wind ':'ქარი ')+num(air.wind_speed_10m)+(en?' m/s':' მ/წმ')));
+    if(sea!==null&&sea!==false&&sea!==undefined){
+      const w=wx.sea.wave_height;
+      now_.push(cell(en?'Sea now':'ზღვა ახლა',sea+'°',typeof w==='number'?(en?'waves ':'ტალღა ')+w.toFixed(1)+(en?' m':' მ'):''));
+    }else now_.push(cell(en?'Sea, monthly average':'ზღვა, თვის საშუალო',seaT[now.getMonth()][2]+'°'));
+    box.append(grid(now_));
+    if(wx.air){
+      const d=wx.air.daily;
+      box.append(grid(d.time.map((day,i)=>cell(day.slice(8,10)+'.'+day.slice(5,7),
+        num(d.temperature_2m_max[i])+'° / '+num(d.temperature_2m_min[i])+'°',skyName(d.weather_code[i],en)))));
+      const src=el('a','src','Open-Meteo.com');src.href='https://open-meteo.com/';src.target='_blank';src.rel='noopener';box.append(src);
+    }else box.append(el('span','meta',!wx.done?(en?'Loading weather…':'ამინდი იტვირთება…')
+      :(en?'Live weather could not be loaded here.':'ცოცხალი ამინდი ამ მისამართზე ვერ ჩაიტვირთა.')));
+  }
+}
+
 function drawWeather(){
+  drawWxBoxes();
   const now=new Date(),s=sunTimes(now,42.15,41.672,4),len=Math.round(s.set-s.rise);
   $('sunDate').textContent=todayStr();$('sunRise').textContent=hm(s.rise);$('sunSet').textContent=hm(s.set);
   $('sunLen').textContent=t().dayLen(Math.floor(len/60),len%60);
