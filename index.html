@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ka">
 <head>
 <meta charset="utf-8">
@@ -9,28 +9,28 @@
 body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
-/* განლაგება: ზღვისფერი თავი შუქურით, დიდი ღილაკები, თითო განყოფილება ცალკე ხედად */
 :root{
-  --bg:#f2f7f9; --card:#ffffff; --fg:#10252e; --muted:#4a626c; --line:#c9d8dc;
+  --bg:#f1f6f8; --card:#ffffff; --fg:#10252e; --muted:#4a626c; --line:#c9d8dc;
   --sea:#0d4a5c; --on-sea:#f2fafb; --accent:#b8342a; --on-accent:#ffffff; --beam:#ffd36b;
-  --display:"Noto Serif Georgian",serif; --body:"Noto Sans Georgian",system-ui,sans-serif; --title:#2c2f6e;
+  --display:"Noto Serif Georgian",serif; --body:"Noto Sans Georgian",system-ui,sans-serif; --title:#25316d;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--title:#ffd5b5}}
 :root[data-theme="dark"]{--title:#ffd5b5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#132634; --card:#1b3344; --fg:#eef6f8; --muted:#a6c0cc; --line:#2d4d61;
+  --bg:#112230; --card:#193041; --fg:#eef6f8; --muted:#a4becb; --line:#2c4b5f;
   --sea:#163d52; --on-sea:#eef8fa; --accent:#ff8a7a; --on-accent:#2a0a06; --beam:#ffd36b; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#132634; --card:#1b3344; --fg:#eef6f8; --muted:#a6c0cc; --line:#2d4d61;
+  --bg:#112230; --card:#193041; --fg:#eef6f8; --muted:#a4becb; --line:#2c4b5f;
   --sea:#163d52; --on-sea:#eef8fa; --accent:#ff8a7a; --on-accent:#2a0a06; --beam:#ffd36b; color-scheme:dark}
 body{
   background:var(--bg);
   min-height:100dvh;
   color:var(--fg);
   font:1.0625rem/1.65 var(--body);
+  transition:background .22s ease,color .22s ease;
 }
 *{box-sizing:border-box}
-.wrap{max-width:56rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:57rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{background:var(--sea);color:var(--on-sea)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;padding-block:.75rem}
 .brand{font:700 1.25rem var(--display);color:inherit;text-decoration:none}
@@ -41,197 +41,110 @@ h2{font:700 1.6rem/1.35 var(--display);margin:0;text-wrap:balance}
 h3{font-size:1.1rem;margin:0}
 p{margin:0;max-width:62ch}
 
-/* მთავარი კონტეინერის გალამაზება და რბილი გადასვლა */
 main.wrap{
   position:relative;
-  margin-top:.5rem;
-  padding-block:1.35rem 2.75rem;
-  border-radius:24px 24px 0 0;
+  margin-top:.4rem;
+  padding-block:1.4rem 2.2rem;
+  border-radius:26px 26px 0 0;
   background:
-    radial-gradient(circle at 12% 4%,rgba(15,118,110,.08),transparent 42%),
-    radial-gradient(circle at 88% 12%,rgba(29,99,176,.08),transparent 44%),
+    radial-gradient(circle at 12% 4%,rgba(15,118,110,.09),transparent 42%),
+    radial-gradient(circle at 88% 12%,rgba(29,99,176,.09),transparent 44%),
     linear-gradient(180deg,
       color-mix(in srgb,var(--bg) 96%,transparent) 0%,
-      color-mix(in srgb,var(--card) 62%,var(--bg)) 22%,
-      color-mix(in srgb,var(--card) 45%,var(--bg)) 68%,
+      color-mix(in srgb,var(--card) 68%,var(--bg)) 22%,
+      color-mix(in srgb,var(--card) 48%,var(--bg)) 68%,
       var(--bg) 100%);
-  box-shadow:0 -8px 28px rgba(15,45,70,.05);
+  box-shadow:0 -10px 30px rgba(15,45,70,.06);
 }
-:root[data-theme="dark"] main.wrap{
-  box-shadow:0 -8px 28px rgba(0,0,0,.22);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) main.wrap{
-    box-shadow:0 -8px 28px rgba(0,0,0,.22);
-  }
-}
+:root[data-theme="dark"] main.wrap{box-shadow:0 -10px 30px rgba(0,0,0,.24)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.wrap{box-shadow:0 -10px 30px rgba(0,0,0,.24)}}
 
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
-@media(min-width:44rem){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}}
-.tile{display:flex;flex-direction:column;gap:.5rem;background:var(--card);color:var(--fg);text-decoration:none;border:2px solid var(--line);border-radius:14px;padding:1.1rem;min-height:9.5rem;overflow-wrap:anywhere}
-.tile:hover{border-color:var(--accent)}
-.tile svg{width:2.5rem;height:2.5rem;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tile strong{line-height:1.4}
-.tile span{color:var(--muted);font-size:.875rem;line-height:1.5}
-section{display:flex;flex-direction:column;gap:1.1rem}
-button,.btn{font:600 1rem var(--body);min-height:3rem;padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--fg)}
-button[aria-pressed="true"],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-:focus-visible{outline:3px solid var(--beam);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:.5rem}
-.list{display:flex;flex-direction:column;gap:.85rem;margin:0;padding:0;list-style:none}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.15rem;display:flex;flex-direction:column;gap:.45rem;min-width:0;overflow-wrap:anywhere;box-shadow:0 4px 14px rgba(10,25,60,.07)}
-.meta{color:var(--muted);font-size:.92rem}
-.tag{align-self:flex-start;font-size:.8rem;border:1px dashed var(--muted);color:var(--muted);border-radius:4px;padding:0 .5rem}
-.note{border:2px dashed var(--line);border-radius:12px;padding:.85rem 1rem;color:var(--muted);font-size:.95rem}
-label{display:flex;flex-direction:column;gap:.35rem;font-weight:600}
-input,select,textarea{font:1rem var(--body);width:100%;min-height:3rem;padding:.6rem .75rem;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
-form{display:flex;flex-direction:column;gap:1rem;max-width:32rem}
-#preview{max-height:14rem;border-radius:8px;align-self:flex-start}
-.phone{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
-.num{font:700 2rem var(--display);color:var(--accent);user-select:all}
-.time{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:3px solid var(--accent);display:flex;flex-direction:column;gap:1.5rem}
-.time b{font:700 1.2rem var(--display);color:var(--accent);display:block}
-.status{font-weight:600}
-
-/* ფუტერი და გალამაზებული ადმინისტრატორის ღილაკი */
-footer{
-  display:flex;align-items:center;justify-content:flex-end;gap:.85rem;flex-wrap:wrap;
-  color:var(--muted);font-size:.875rem;padding-block:.65rem 2.35rem;
+/* ზედა ზოლი: სწრაფი ძიება + ენისა და თემის გადამრთველები */
+.top-tools{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem;
+  flex-wrap:wrap;
+  margin-bottom:1.15rem;
 }
-footer a{color:inherit}
-#footAdm{
+.quick-search{
   position:relative;
-  display:inline-flex;align-items:center;gap:.55rem;
-  padding:.55rem 1.15rem .55rem .95rem;
+  flex:1 1 16rem;
+  display:flex;
+  align-items:center;
+  background:var(--card);
+  border:1.5px solid var(--line);
   border-radius:999px;
-  text-decoration:none;
-  font-weight:700;font-size:.86rem;letter-spacing:.01em;
-  color:#ffffff;
-  background:linear-gradient(135deg,#0f6d66 0%,#1d4ed8 55%,#4338ca 100%);
-  border:1.5px solid rgba(255,255,255,.28);
-  box-shadow:0 6px 18px rgba(29,78,216,.26),inset 0 1px 0 rgba(255,255,255,.35);
-  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,filter .2s ease,border-color .2s ease;
+  padding:.18rem .65rem .18rem .95rem;
+  box-shadow:0 4px 14px rgba(15,45,70,.06);
+  transition:border-color .18s ease,box-shadow .18s ease;
 }
-#footAdm::before{
-  content:"";
-  width:1.15rem;height:1.15rem;flex:none;
-  border-radius:50%;
-  background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd36b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='10' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0110 0v4'/%3E%3C/svg%3E") center/0.72rem 0.72rem no-repeat;
-  box-shadow:0 0 0 2px rgba(255,211,107,.35);
-  transition:transform .2s ease,background-color .2s ease;
+.quick-search:focus-within{border-color:var(--sea);box-shadow:0 6px 20px rgba(13,74,92,.14)}
+.quick-search svg{width:1.15rem;height:1.15rem;flex:none;stroke:var(--muted);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.quick-search input{
+  flex:1 1 auto;min-width:0;border:0;background:transparent;
+  min-height:2.45rem;padding:.35rem .65rem;font-size:.96rem;outline:none;box-shadow:none;
 }
-#footAdm::after{
-  content:"→";
-  font-weight:700;font-size:.9rem;line-height:1;
-  color:var(--beam);
-  transition:transform .18s ease;
-}
-#footAdm:hover{
-  transform:translateY(-2px);
-  border-color:rgba(255,211,107,.75);
-  box-shadow:0 10px 24px rgba(29,78,216,.36),0 0 18px rgba(255,211,107,.16),inset 0 1px 0 rgba(255,255,255,.45);
-  filter:brightness(1.06);
-}
-#footAdm:hover::before{
-  transform:scale(1.08);
-  background-color:rgba(255,211,107,.24);
-}
-#footAdm:hover::after{
-  transform:translateX(3px);
-}
-#footAdm:active{
-  transform:translateY(0);
-  box-shadow:0 4px 12px rgba(29,78,216,.25);
-}
-:root[data-theme="dark"] #footAdm{
-  background:linear-gradient(135deg,#14867d 0%,#2563eb 55%,#4f46e5 100%);
-  box-shadow:0 6px 20px rgba(0,0,0,.38),0 0 14px rgba(99,102,241,.22),inset 0 1px 0 rgba(255,255,255,.32);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #footAdm{
-    background:linear-gradient(135deg,#14867d 0%,#2563eb 55%,#4f46e5 100%);
-    box-shadow:0 6px 20px rgba(0,0,0,.38),0 0 14px rgba(99,102,241,.22),inset 0 1px 0 rgba(255,255,255,.32);
-  }
-}
+.quick-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 
-/* მზის ჩასვლა შავ ზღვაზე — ზედა გადასვლის გარეშე */
-header{background:linear-gradient(180deg,#1a2f6b 0%,#454994 38%,#ad5282 68%,#cf5c46 100%);color:#fff;margin-top:0;padding-top:0;overflow-x:clip}
-.brand,h1,h2,.time b,.num{font-family:var(--display);font-stretch:80%;font-weight:850;letter-spacing:.02em}
-.brand{font-size:1.5rem;display:inline-block;padding:.5rem 0}
-h1{font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.25;text-shadow:0 2px 12px rgba(10,15,50,.45)}
-.hero-sub{
-  font-family:var(--body);
-  font-weight:500;
-  font-size:clamp(.86rem,2.1vw,.98rem);
-  line-height:1.55;
-  letter-spacing:.015em;
-  color:#fff8e7;
-  margin-top:.25rem;
-  max-width:66ch;
-  text-shadow:0 1px 8px rgba(10,15,50,.55);
+.top-controls{display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:.2rem;
+  padding:.22rem;border-radius:999px;
+  background:transparent;border:1.5px solid var(--line);
 }
-h2{font-size:2rem;color:var(--title)}
-.hero p{text-shadow:0 1px 6px rgba(10,15,50,.6)}
+.lang-opt{
+  min-height:2.05rem;padding:.25rem .78rem;
+  border:1px solid transparent;border-radius:999px;
+  background:transparent;color:var(--muted);
+  font:700 .83rem/1 var(--body);letter-spacing:.03em;cursor:pointer;
+}
+.lang-opt:hover{color:var(--fg);background:transparent}
+.lang-opt[aria-pressed="true"]{background:transparent;border-color:var(--accent);color:var(--accent)}
+.theme-toggle{
+  min-height:2.55rem;padding:.3rem .85rem;border-radius:999px;
+  border:1.5px solid var(--line);background:transparent;color:var(--fg);
+  font:700 .83rem/1 var(--body);cursor:pointer;
+}
+.theme-toggle:hover{border-color:var(--sea)}
 
-/* სცენა: შუქურა სრულად ჩანს და ფონი რბილად ერწყმის გვერდს */
-#sceneBox{position:relative;width:100%;overflow:visible}
-.scene{display:block;width:100%;height:clamp(15rem,37vw,22rem);overflow:visible}
-#sceneBox::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;height:6.5rem;
-  background:linear-gradient(to bottom,
-    transparent 0%,
-    color-mix(in srgb,var(--bg) 15%,transparent) 30%,
-    color-mix(in srgb,var(--bg) 55%,transparent) 62%,
-    color-mix(in srgb,var(--bg) 88%,transparent) 85%,
-    var(--bg) 100%);
-  pointer-events:none;
-}
+.quick-panel{margin-bottom:1.25rem;padding:1rem;border-radius:18px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--line) 75%,#7bb3c7);box-shadow:0 10px 28px rgba(15,45,70,.09)}
+.quick-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;font-size:.94rem;color:var(--muted)}
+.quick-head strong{color:var(--title);font-size:1rem}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.75rem;list-style:none;margin:0;padding:0}
+.q-card{display:flex;flex-direction:column;gap:.35rem;padding:.85rem .95rem;border-radius:14px;background:linear-gradient(145deg,var(--bg),color-mix(in srgb,var(--card) 70%,var(--bg)));border:1.5px solid var(--line);text-decoration:none;color:var(--fg);transition:transform .16s ease,border-color .18s ease}
+.q-card:hover{transform:translateY(-2px);border-color:var(--sea)}
+.q-badge{align-self:flex-start;font-size:.75rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;background:rgba(15,118,110,.14);color:var(--sea)}
+:root[data-theme="dark"] .q-badge{background:rgba(255,211,107,.16);color:var(--beam)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q-badge{background:rgba(255,211,107,.16);color:var(--beam)}}
+.q-card b{font-size:1rem;line-height:1.35}
+.q-card span{font-size:.85rem;color:var(--muted);line-height:1.4}
 
-/* შუქურის სხივის ბრუნვა ტელეფონსა და კომპიუტერზე */
-#beamSpin{
-  transform-origin:0px 0px;
-  animation:lighthouseSpin 7.5s cubic-bezier(.45,.05,.55,.95) infinite;
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+@media(min-width:44rem){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.05rem}}
+.tile{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:.55rem;
+  color:#fff;text-decoration:none;border:0;border-radius:18px;
+  padding:1.15rem;min-height:9.8rem;overflow-wrap:anywhere;
+  box-shadow:0 8px 20px rgba(10,25,60,.16),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;
 }
-#lanternGlow{
-  animation:lanternPulse 3.75s ease-in-out infinite;
+.tile::after{
+  content:"";position:absolute;right:-1.2rem;bottom:-1.2rem;
+  width:5.6rem;height:5.6rem;border-radius:50%;
+  background:rgba(255,255,255,.09);pointer-events:none;
+  transition:transform .28s ease;
 }
-@keyframes lighthouseSpin{
-  0%{transform:scaleX(1) skewY(-1.5deg);opacity:.86}
-  25%{transform:scaleX(.1) skewY(0deg);opacity:.42}
-  50%{transform:scaleX(-1) skewY(1.5deg);opacity:.88}
-  75%{transform:scaleX(-.1) skewY(0deg);opacity:.42}
-  100%{transform:scaleX(1) skewY(-1.5deg);opacity:.86}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(10,25,60,.23),inset 0 1px 0 rgba(255,255,255,.3)}
+.tile:hover::after{transform:scale(1.25)}
+.tile svg{
+  stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  background:rgba(255,255,255,.19);border-radius:14px;padding:.52rem;width:3.2rem;height:3.2rem;
 }
-@keyframes lanternPulse{
-  0%,100%{opacity:.95;transform:scale(1)}
-  50%{opacity:.6;transform:scale(.88)}
-}
-
-/* ზღვის ტალღების ნაზი მოძრაობა */
-#waveBack{animation:waveDriftBack 10s ease-in-out infinite}
-#waveMid{animation:waveDriftMid 8s ease-in-out infinite}
-#waveFront{animation:waveDriftFront 6.5s ease-in-out infinite}
-@keyframes waveDriftBack{
-  0%,100%{transform:translateX(0)}
-  50%{transform:translateX(-16px)}
-}
-@keyframes waveDriftMid{
-  0%,100%{transform:translateX(0)}
-  50%{transform:translateX(15px)}
-}
-@keyframes waveDriftFront{
-  0%,100%{transform:translateX(0)}
-  50%{transform:translateX(-18px)}
-}
-@media (prefers-reduced-motion:reduce){
-  #beamSpin,#lanternGlow,#waveBack,#waveMid,#waveFront,#footAdm,#footAdm::before,#footAdm::after{animation:none;transition:none}
-}
-
-/* მთავარი ბარათები */
-.tile{border:0;color:#fff;box-shadow:0 6px 18px rgba(10,25,60,.16);transition:transform .16s ease,box-shadow .16s ease}
-.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,25,60,.22)}
-.tile span{color:rgba(255,255,255,.92)}
-.tile svg{stroke:#fff;background:rgba(255,255,255,.18);border-radius:50%;padding:.5rem;width:3.25rem;height:3.25rem}
+.tile strong{line-height:1.38;font-size:1.04rem}
+.tile span{color:rgba(255,255,255,.92);font-size:.87rem;line-height:1.48}
 .tile:nth-child(1){background:linear-gradient(145deg,#0f766e,#115e75)}
 .tile:nth-child(2){background:linear-gradient(145deg,#c2412d,#9d2449)}
 .tile:nth-child(3){background:linear-gradient(145deg,#7e3a8c,#4c3694)}
@@ -242,134 +155,117 @@ h2{font-size:2rem;color:var(--title)}
 .tile:nth-child(8){background:linear-gradient(145deg,#c77a12,#a2481c)}
 .tile:nth-child(9){background:linear-gradient(145deg,#b0306a,#7a2a8a)}
 
-/* ბარათების ბადეები */
-#places,#services,#trainList,#busList,#cityList{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));
-  gap:.9rem;
-  align-items:stretch;
+section{display:flex;flex-direction:column;gap:1.1rem}
+button,.btn{font:600 1rem var(--body);min-height:3rem;padding:.5rem 1.1rem;border-radius:10px;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--fg);transition:border-color .16s ease,background .16s ease,color .16s ease}
+button[aria-pressed="true"],button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--beam);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.list{display:flex;flex-direction:column;gap:.85rem;margin:0;padding:0;list-style:none}
+.item{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1.15rem;
+  display:flex;flex-direction:column;gap:.45rem;min-width:0;overflow-wrap:anywhere;
+  box-shadow:0 4px 16px rgba(10,25,60,.06);
+  transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease;
 }
+.item:hover{border-color:color-mix(in srgb,var(--sea) 50%,var(--line));box-shadow:0 8px 22px rgba(10,25,60,.1)}
+.meta{color:var(--muted);font-size:.92rem}
+.tag{align-self:flex-start;font-size:.8rem;border:1px dashed var(--muted);color:var(--muted);border-radius:6px;padding:0 .5rem}
+.note{border:2px dashed var(--line);border-radius:14px;padding:.85rem 1rem;color:var(--muted);font-size:.95rem;background:color-mix(in srgb,var(--card) 55%,transparent)}
+label{display:flex;flex-direction:column;gap:.35rem;font-weight:600}
+input,select,textarea{font:1rem var(--body);width:100%;min-height:3rem;padding:.6rem .75rem;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+form{display:flex;flex-direction:column;gap:1rem;max-width:32rem}
+#preview{max-height:14rem;border-radius:10px;align-self:flex-start}
+.phone{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.num{font:700 2rem var(--display);color:var(--accent);user-select:all}
+.time{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:3px solid var(--accent);display:flex;flex-direction:column;gap:1.5rem}
+.time b{font:700 1.2rem var(--display);color:var(--accent);display:block}
+.status{font-weight:600}
+
+footer{
+  display:flex;align-items:center;justify-content:flex-end;gap:.85rem;flex-wrap:wrap;
+  color:var(--muted);font-size:.875rem;padding-block:.65rem 2.35rem;
+}
+footer a{color:inherit}
+#footAdm{
+  position:relative;display:inline-flex;align-items:center;gap:.55rem;
+  padding:.55rem 1.15rem .55rem .95rem;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:.86rem;letter-spacing:.01em;color:#ffffff;
+  background:linear-gradient(135deg,#0f6d66 0%,#1d4ed8 55%,#4338ca 100%);
+  border:1.5px solid rgba(255,255,255,.28);
+  box-shadow:0 6px 18px rgba(29,78,216,.26),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,filter .2s ease,border-color .2s ease;
+}
+#footAdm::before{
+  content:"";width:1.15rem;height:1.15rem;flex:none;border-radius:50%;
+  background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd36b' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='10' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0110 0v4'/%3E%3C/svg%3E") center/0.72rem 0.72rem no-repeat;
+  box-shadow:0 0 0 2px rgba(255,211,107,.35);
+}
+#footAdm::after{content:"→";font-weight:700;font-size:.9rem;line-height:1;color:var(--beam)}
+#footAdm:hover{transform:translateY(-2px);border-color:rgba(255,211,107,.75);box-shadow:0 10px 24px rgba(29,78,216,.36);filter:brightness(1.06)}
+
+header{background:linear-gradient(180deg,#1a2f6b 0%,#454994 38%,#ad5282 68%,#cf5c46 100%);color:#fff;margin-top:0;padding-top:0;overflow-x:clip}
+.brand,h1,h2,.time b,.num{font-family:var(--display);font-stretch:80%;font-weight:850;letter-spacing:.02em}
+.brand{font-size:1.5rem;display:inline-block;padding:.5rem 0}
+h1{font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.25;text-shadow:0 2px 12px rgba(10,15,50,.45)}
+.hero-sub{font-family:var(--body);font-weight:500;font-size:clamp(.86rem,2.1vw,.98rem);line-height:1.55;letter-spacing:.015em;color:#fff8e7;margin-top:.25rem;max-width:66ch;text-shadow:0 1px 8px rgba(10,15,50,.55)}
+h2{font-size:2rem;color:var(--title)}
+.hero p{text-shadow:0 1px 6px rgba(10,15,50,.6)}
+
+#sceneBox{position:relative;width:100%;overflow:visible}
+.scene{display:block;width:100%;height:clamp(15rem,37vw,22rem);overflow:visible}
+#sceneBox::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:6.5rem;
+  background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--bg) 15%,transparent) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 62%,color-mix(in srgb,var(--bg) 88%,transparent) 85%,var(--bg) 100%);
+  pointer-events:none;
+}
+
+#beamSpin{transform-origin:0px 0px;animation:lighthouseSpin 7.5s cubic-bezier(.45,.05,.55,.95) infinite}
+#lanternGlow{animation:lanternPulse 3.75s ease-in-out infinite}
+@keyframes lighthouseSpin{
+  0%{transform:scaleX(1) skewY(-1.5deg);opacity:.86}
+  25%{transform:scaleX(.1) skewY(0deg);opacity:.42}
+  50%{transform:scaleX(-1) skewY(1.5deg);opacity:.88}
+  75%{transform:scaleX(-.1) skewY(0deg);opacity:.42}
+  100%{transform:scaleX(1) skewY(-1.5deg);opacity:.86}
+}
+@keyframes lanternPulse{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.6;transform:scale(.88)}}
+#waveBack{animation:waveDriftBack 10s ease-in-out infinite}
+#waveMid{animation:waveDriftMid 8s ease-in-out infinite}
+#waveFront{animation:waveDriftFront 6.5s ease-in-out infinite}
+@keyframes waveDriftBack{0%,100%{transform:translateX(0)}50%{transform:translateX(-16px)}}
+@keyframes waveDriftMid{0%,100%{transform:translateX(0)}50%{transform:translateX(15px)}}
+@keyframes waveDriftFront{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}
+@media (prefers-reduced-motion:reduce){#beamSpin,#lanternGlow,#waveBack,#waveMid,#waveFront,#footAdm,.tile{animation:none;transition:none}}
+
+#places,#services,#trainList,#busList,#cityList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));gap:.9rem;align-items:stretch}
 #places>.item,#services>.item,#trainList>.item,#busList>.item,#cityList>.item{height:100%}
 
-/* განცხადებების (ადგილობრივი ბაზარი) და აფიშის ნაზი ფერთა გადასვლა და ჩარჩოები */
 #market{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));
-  gap:.9rem;
-  align-items:stretch;
-  padding:.95rem;
-  border-radius:18px;
-  background:linear-gradient(135deg,
-    color-mix(in srgb,#d7eef7 72%,var(--card)) 0%,
-    color-mix(in srgb,#ebe3f7 68%,var(--card)) 52%,
-    color-mix(in srgb,#fae6d8 72%,var(--card)) 100%);
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));gap:.9rem;align-items:stretch;
+  padding:.95rem;border-radius:18px;
+  background:linear-gradient(135deg,color-mix(in srgb,#d7eef7 72%,var(--card)) 0%,color-mix(in srgb,#ebe3f7 68%,var(--card)) 52%,color-mix(in srgb,#fae6d8 72%,var(--card)) 100%);
   border:1px solid color-mix(in srgb,var(--line) 65%,#8ec2d6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 18px rgba(15,65,90,.06);
 }
-#events{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));
-  gap:.9rem;
-  align-items:stretch;
-}
+#events{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr));gap:.9rem;align-items:stretch}
 #market>.item{
   height:100%;
-  background:linear-gradient(145deg,
-    color-mix(in srgb,var(--card) 82%,#e3f3fa) 0%,
-    color-mix(in srgb,var(--card) 78%,#f3ebfa) 55%,
-    color-mix(in srgb,var(--card) 76%,#fceae0) 100%);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--card) 82%,#e3f3fa) 0%,color-mix(in srgb,var(--card) 78%,#f3ebfa) 55%,color-mix(in srgb,var(--card) 76%,#fceae0) 100%);
   border:1.5px solid color-mix(in srgb,var(--line) 65%,#9cc7d8);
-  transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease,filter .22s ease;
 }
-#market>.item:nth-child(3n+2){
-  background:linear-gradient(145deg,
-    color-mix(in srgb,var(--card) 80%,#e5f5ec) 0%,
-    color-mix(in srgb,var(--card) 78%,#e2f0fa) 55%,
-    color-mix(in srgb,var(--card) 78%,#f4eaf8) 100%);
-  border-color:color-mix(in srgb,var(--line) 65%,#9fd0bc);
-}
-#market>.item:nth-child(3n){
-  background:linear-gradient(145deg,
-    color-mix(in srgb,var(--card) 80%,#fce9e0) 0%,
-    color-mix(in srgb,var(--card) 78%,#f5e8f7) 55%,
-    color-mix(in srgb,var(--card) 78%,#e2f2f8) 100%);
-  border-color:color-mix(in srgb,var(--line) 65%,#deb7a7);
-}
-#market>.item:hover{
-  transform:translateY(-2px);
-  border-color:#5ba0b8;
-  box-shadow:0 8px 22px rgba(15,65,90,.14);
-  filter:brightness(1.01);
-}
-#events>.item{
-  height:100%;
-  background:linear-gradient(145deg,var(--card) 0%,color-mix(in srgb,var(--card) 86%,#dceef5) 55%,color-mix(in srgb,var(--card) 78%,#f3e6ef) 100%);
-  border:1.5px solid color-mix(in srgb,var(--line) 75%,#9ec6d6);
-  transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease,background .25s ease;
-}
-#events>.item:hover{
-  transform:translateY(-2px);
-  border-color:#5ba0b8;
-  box-shadow:0 8px 22px rgba(15,65,90,.12);
-}
-#market .tag,#events .tag{
-  background:linear-gradient(135deg,rgba(15,118,110,.14),rgba(29,95,168,.14));
-  border:1px solid rgba(15,118,110,.32);
-  color:var(--sea);
-  font-weight:600;
-  border-radius:6px;
-  padding:.1rem .55rem;
-}
-:root[data-theme="dark"] #market{
-  background:linear-gradient(135deg,#172f42 0%,#222a49 52%,#33243d 100%);
-  border-color:#34566e;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.22);
-}
-:root[data-theme="dark"] #market>.item{
-  background:linear-gradient(145deg,#1c3c50 0%,#283254 55%,#3b2d47 100%);
-  border-color:#3a627a;
-}
-:root[data-theme="dark"] #market>.item:nth-child(3n+2){
-  background:linear-gradient(145deg,#1a403c 0%,#1d3a54 55%,#2b2f50 100%);
-  border-color:#35665e;
-}
-:root[data-theme="dark"] #market>.item:nth-child(3n){
-  background:linear-gradient(145deg,#3d2b39 0%,#293050 55%,#1b3b4e 100%);
-  border-color:#69465a;
-}
-:root[data-theme="dark"] #events>.item{
-  background:linear-gradient(145deg,var(--card) 0%,#1f3b4f 58%,#263750 100%);
-  border-color:#35586e;
-}
+#events>.item{height:100%}
+#market .tag,#events .tag{background:linear-gradient(135deg,rgba(15,118,110,.14),rgba(29,95,168,.14));border:1px solid rgba(15,118,110,.32);color:var(--sea);font-weight:600;border-radius:6px;padding:.1rem .55rem}
+:root[data-theme="dark"] #market{background:linear-gradient(135deg,#172f42 0%,#222a49 52%,#33243d 100%);border-color:#34566e}
+:root[data-theme="dark"] #market>.item{background:linear-gradient(145deg,#1c3c50 0%,#283254 55%,#3b2d47 100%);border-color:#3a627a}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) #market{
-    background:linear-gradient(135deg,#172f42 0%,#222a49 52%,#33243d 100%);
-    border-color:#34566e;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.22);
-  }
-  :root:not([data-theme="light"]) #market>.item{
-    background:linear-gradient(145deg,#1c3c50 0%,#283254 55%,#3b2d47 100%);
-    border-color:#3a627a;
-  }
-  :root:not([data-theme="light"]) #market>.item:nth-child(3n+2){
-    background:linear-gradient(145deg,#1a403c 0%,#1d3a54 55%,#2b2f50 100%);
-    border-color:#35665e;
-  }
-  :root:not([data-theme="light"]) #market>.item:nth-child(3n){
-    background:linear-gradient(145deg,#3d2b39 0%,#293050 55%,#1b3b4e 100%);
-    border-color:#69465a;
-  }
-  :root:not([data-theme="light"]) #events>.item{
-    background:linear-gradient(145deg,var(--card) 0%,#1f3b4f 58%,#263750 100%);
-    border-color:#35586e;
-  }
+  :root:not([data-theme="light"]) #market{background:linear-gradient(135deg,#172f42 0%,#222a49 52%,#33243d 100%);border-color:#34566e}
+  :root:not([data-theme="light"]) #market>.item{background:linear-gradient(145deg,#1c3c50 0%,#283254 55%,#3b2d47 100%);border-color:#3a627a}
 }
 
-.pic{display:block;width:calc(100% + 2.3rem);max-width:none;margin:-1.15rem -1.15rem .5rem;aspect-ratio:2/1;border-radius:13px 13px 0 0}
+.pic{display:block;width:calc(100% + 2.3rem);max-width:none;margin:-1.15rem -1.15rem .5rem;aspect-ratio:2/1;border-radius:14px 14px 0 0}
 img.pic{object-fit:cover;height:auto}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto;padding-top:.55rem}
 .acts.single{grid-template-columns:1fr}
-.act{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.75rem;padding:.4rem .75rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:600 .92rem var(--body);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+.act{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.75rem;padding:.4rem .75rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:600 .92rem var(--body);text-decoration:none;cursor:pointer}
 .act:hover{border-color:var(--sea)}
 button.act{min-height:2.75rem}
 .act.go{background:#0f6d66;border-color:#0f6d66;color:#fff}
@@ -400,58 +296,15 @@ details a{display:block;color:inherit;padding:.25rem 0}
 .checks label{flex-direction:row;align-items:center;gap:.5rem;font-weight:400}
 .checks input{width:1.4rem;min-height:1.4rem;height:1.4rem}
 
-/* ენის გადამრთველის ზოლი მთავარი კონტეინერის ზედა ნაწილში — შუქურისგან მოშორებით */
-.lang-toolbar{
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  margin-bottom:1rem;
-}
-.lang-switch{
-  display:inline-flex;align-items:center;gap:.2rem;
-  padding:.25rem;
-  border-radius:999px;
-  background:var(--card);
-  border:1.5px solid var(--line);
-  box-shadow:0 4px 12px rgba(15,45,70,.08);
-}
-.lang-opt{
-  min-height:2.15rem;padding:.32rem .82rem;
-  border:0;border-radius:999px;
-  background:transparent;color:var(--muted);
-  font:700 .84rem/1 var(--body);letter-spacing:.03em;
-  cursor:pointer;
-  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
-}
-.lang-opt:hover{color:var(--fg);background:color-mix(in srgb,var(--bg) 75%,var(--card))}
-.lang-opt[aria-pressed="true"]{
-  background:var(--accent);color:var(--on-accent);
-  box-shadow:0 2px 8px rgba(0,0,0,.14);
-}
-
-/* ტრანსპორტის განყოფილების ბანერი და ბარათები */
-.tr-banner{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  padding:1.05rem 1.2rem;border-radius:14px;
-  background:linear-gradient(135deg,#0f6d66,#1d5fa8);
-  color:#fff;box-shadow:0 6px 18px rgba(15,80,110,.22);
-}
+.tr-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.05rem 1.2rem;border-radius:16px;background:linear-gradient(135deg,#0f6d66,#1d5fa8);color:#fff;box-shadow:0 6px 18px rgba(15,80,110,.22)}
 .tr-banner-info{display:flex;align-items:center;gap:.85rem;min-width:0;flex:1}
-.tr-banner-info svg{
-  flex:none;width:2.75rem;height:2.75rem;padding:.55rem;border-radius:12px;
-  background:rgba(255,255,255,.18);stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-}
+.tr-banner-info svg{flex:none;width:2.75rem;height:2.75rem;padding:.55rem;border-radius:12px;background:rgba(255,255,255,.18);stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tr-banner-info b{display:block;font-size:1.05rem;line-height:1.35}
 .tr-banner-info span{display:block;font-size:.88rem;opacity:.92}
 .tr-banner .act{background:#fff;border-color:#fff;color:#0f4c68;font-weight:700;white-space:nowrap}
-.tr-banner .act:hover{background:#f0f7fa;border-color:#f0f7fa}
 
 .route-head{display:flex;align-items:flex-start;gap:.65rem}
-.no{
-  display:inline-grid;place-items:center;flex:none;
-  min-width:2rem;height:2rem;padding-inline:.35rem;border-radius:10px;
-  color:#fff;font:700 .9rem/1 var(--body);background:var(--c,#1d5fa8);
-}
+.no{display:inline-grid;place-items:center;flex:none;min-width:2rem;height:2rem;padding-inline:.35rem;border-radius:10px;color:#fff;font:700 .9rem/1 var(--body);background:var(--c,#1d5fa8)}
 .route-title{font:700 1.02rem/1.4 var(--body);color:var(--fg)}
 .route-meta{display:flex;flex-wrap:wrap;gap:.4rem .85rem;margin-top:.35rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 .route-meta span{display:inline-flex;align-items:center;gap:.3rem}
@@ -459,7 +312,7 @@ details a{display:block;color:inherit;padding:.25rem 0}
 .times{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
 .times b{font:700 1.7rem var(--display);font-variant-numeric:tabular-nums;color:var(--title)}
 .sun{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.sun div{background:var(--bg);border-radius:10px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem}
+.sun div{background:var(--bg);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem}
 .sun b{font:700 1.7rem var(--display);font-variant-numeric:tabular-nums;color:var(--title)}
 .sea{display:flex;flex-direction:column;gap:.4rem}
 .sea div{display:grid;grid-template-columns:5.5rem 1fr 2.6rem;align-items:center;gap:.5rem;font-size:.9rem}
@@ -488,7 +341,6 @@ textarea.fb{min-height:8rem;resize:vertical}
   <div id="sceneBox">
     <svg class="scene" viewBox="0 0 800 275" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
-        <!-- მზისა და სხივების რბილი გრადიენტები -->
         <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#fff9db" stop-opacity=".95"/>
           <stop offset="55%" stop-color="#ffd36b" stop-opacity=".42"/>
@@ -509,7 +361,6 @@ textarea.fb{min-height:8rem;resize:vertical}
           <stop offset="55%" stop-color="#ffd36b" stop-opacity=".28"/>
           <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
         </linearGradient>
-        <!-- ტალღების ნაზი ფერთა გადასვლები -->
         <linearGradient id="waveGradBack" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stop-color="#53acc7" stop-opacity=".86"/>
           <stop offset="50%" stop-color="#338aa6" stop-opacity=".95"/>
@@ -526,7 +377,6 @@ textarea.fb{min-height:8rem;resize:vertical}
           <stop offset="75%" stop-color="var(--bg)" stop-opacity=".85"/>
           <stop offset="100%" stop-color="var(--bg)" stop-opacity="1"/>
         </linearGradient>
-        <!-- შუქურის კოშკისა და კონცხის გრადიენტები -->
         <linearGradient id="towerBody" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#e3edf2"/>
           <stop offset="38%" stop-color="#ffffff"/>
@@ -543,19 +393,12 @@ textarea.fb{min-height:8rem;resize:vertical}
         </linearGradient>
       </defs>
 
-      <!-- მზე და ნათება -->
       <circle cx="315" cy="186" r="108" fill="url(#sunGlow)"/>
       <circle cx="315" cy="186" r="56" fill="#fff6d6"/>
-
-      <!-- უკანა ტალღა -->
       <path id="waveBack" d="M-60 190 Q40 175 140 190 T340 190 T540 190 T740 190 T900 190 V275 H-60 Z" fill="url(#waveGradBack)"/>
-
-      <!-- შუა ტალღა -->
       <path id="waveMid" d="M-60 216 Q40 202 140 216 T340 216 T540 216 T740 216 T900 216 V275 H-60 Z" fill="url(#waveGradMid)"/>
 
-      <!-- დახვეწილი ფოთის შუქურა -->
       <g id="lighthouseGroup">
-        <!-- მბრუნავი სხივები -->
         <g transform="translate(618,62)">
           <g id="beamSpin">
             <polygon points="0,0 -350,-54 -350,48" fill="url(#beamGradL)"/>
@@ -563,58 +406,53 @@ textarea.fb{min-height:8rem;resize:vertical}
           </g>
           <circle id="lanternGlow" cx="0" cy="0" r="30" fill="url(#lanternAura)"/>
         </g>
-
-        <!-- კონცხი / სანაპირო ბორცვი -->
         <path d="M532 242 Q618 192 706 242 Z" fill="url(#capeGrad)"/>
         <path d="M558 232 Q618 206 680 232" fill="none" stroke="#2f506b" stroke-width="2" opacity=".65"/>
-
-        <!-- კვარცხლბეკი -->
         <rect x="590" y="213" width="56" height="11" rx="3" fill="#21384a"/>
         <rect x="594" y="207" width="48" height="7" rx="2" fill="#d4e2ea"/>
-
-        <!-- შუქურის კორპუსი -->
         <path d="M597 207 L606 78 H630 L639 207 Z" fill="url(#towerBody)"/>
-
-        <!-- წითელი სარტყლები (კლასიკური ზოლები) -->
         <path d="M603.5 112 H632.5 L633.8 130 H602.2 Z" fill="url(#towerStripe)"/>
         <path d="M600.2 158 H635.8 L637.2 178 H598.8 Z" fill="url(#towerStripe)"/>
-
-        <!-- სათვალთვალო სარკმლები კოშკზე -->
         <rect x="615.5" y="92" width="5" height="9" rx="2.5" fill="#1e3547"/>
         <rect x="615.5" y="139" width="5" height="10" rx="2.5" fill="#1e3547"/>
         <rect x="615" y="186" width="6" height="11" rx="3" fill="#1e3547"/>
-
-        <!-- აივანი და მოაჯირი -->
         <rect x="598" y="73" width="40" height="5.5" rx="2" fill="#1e3547"/>
         <rect x="601" y="67" width="34" height="6" fill="none" stroke="#1e3547" stroke-width="1.6"/>
         <line x1="609" y1="67" x2="609" y2="73" stroke="#1e3547" stroke-width="1.4"/>
         <line x1="618" y1="67" x2="618" y2="73" stroke="#1e3547" stroke-width="1.4"/>
         <line x1="627" y1="67" x2="627" y2="73" stroke="#1e3547" stroke-width="1.4"/>
-
-        <!-- ფანრის ოთახი -->
         <rect x="607" y="51" width="22" height="17" rx="2" fill="#ffe184" stroke="#1e3547" stroke-width="1.6"/>
         <line x1="614" y1="51" x2="614" y2="68" stroke="#1e3547" stroke-width="1.2"/>
         <line x1="622" y1="51" x2="622" y2="68" stroke="#1e3547" stroke-width="1.2"/>
         <circle cx="618" cy="60" r="5.5" fill="#fffdf0"/>
-
-        <!-- გუმბათი და წვერი -->
         <path d="M603 51 Q618 33 633 51 Z" fill="url(#towerStripe)"/>
         <circle cx="618" cy="37" r="2.5" fill="#ffd36b"/>
         <line x1="618" y1="35" x2="618" y2="25" stroke="#1e3547" stroke-width="2.2" stroke-linecap="round"/>
       </g>
 
-      <!-- წინა ტალღა -->
       <path id="waveFront" d="M-60 242 Q40 228 140 242 T340 242 T540 242 T740 242 T900 242 V275 H-60 Z" fill="url(#waveGradFront)"/>
     </svg>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="lang-toolbar" aria-label="ენის შეცვლა">
-    <div class="lang-switch" role="group" aria-label="ენის შეცვლა">
-      <button class="lang-opt" type="button" data-lang="ka" aria-pressed="true">ქარ</button>
-      <button class="lang-opt" type="button" data-lang="en" aria-pressed="false">ENG</button>
+  <div class="top-tools">
+    <div class="quick-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="quickInput" type="search" autocomplete="off">
     </div>
+    <div class="top-controls">
+      <div class="lang-switch" role="group" aria-label="ენის შეცვლა">
+        <button class="lang-opt" type="button" data-lang="ka" aria-pressed="true">ქარ</button>
+        <button class="lang-opt" type="button" data-lang="en" aria-pressed="false">ENG</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeBtn"></button>
+    </div>
+  </div>
+
+  <div class="quick-panel" id="quickPanel" hidden>
+    <div class="quick-head"><strong id="quickCount"></strong></div>
+    <ul class="quick-grid" id="quickList"></ul>
   </div>
 
   <nav id="mtavari" class="tiles" data-view aria-label="განყოფილებები"></nav>
@@ -672,7 +510,7 @@ textarea.fb{min-height:8rem;resize:vertical}
     </div>
     <label><span id="lblSearch"></span><input id="search" type="search"></label>
     <a class="mapbtn" id="allMap" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12zM12 12.5a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>
       <div><b id="allMapT"></b><span id="allMapSub"></span></div>
     </a>
     <ul class="list" id="services"></ul>
@@ -821,6 +659,11 @@ const I18N={
     heroTitle:'ჩვენ გაგინათებთ გზას!',
     heroSub:'როგორც შუქურა მიუძღვის მეზღვაურებს ნაპირზე, ჩვენი პლატფორმა გეხმარება საჭირო ინფორმაციის სწრაფად და მარტივად პოვნაში.',
     sections:'განყოფილებები',
+    quickPh:'სწრაფი ძიება: შუქურა, აფთიაქი, ავტობუსი №2, მალთაყვა...',
+    quickFound:n=>`ნაპოვნია ${n} შედეგი`,
+    quickNone:'შესაბამისი ჩანაწერი ვერ მოიძებნა.',
+    themeToDark:'ღამის რეჟიმი',
+    themeToLight:'დღის რეჟიმი',
     nav:[
       ['#gzamkvlevi','გზამკვლევი','ვნახო, ვჭამო, დავრჩე'],
       ['#problema','შეატყობინე პრობლემა','გზა, განათება, ნაგავი'],
@@ -963,6 +806,11 @@ const I18N={
     heroTitle:'We will light your way!',
     heroSub:'Just as a lighthouse guides sailors to shore, our platform helps you find the information you need quickly and easily.',
     sections:'Sections',
+    quickPh:'Quick search: lighthouse, pharmacy, bus 2, Maltakva...',
+    quickFound:n=>`Found ${n} result${n===1?'':'s'}`,
+    quickNone:'No matching records found.',
+    themeToDark:'Dark mode',
+    themeToLight:'Light mode',
     nav:[
       ['#gzamkvlevi','City guide','See, eat, stay'],
       ['#problema','Report a problem','Road, lighting, trash'],
@@ -1423,6 +1271,64 @@ function drawWeather(){
   w.replaceChildren(link('act go',t().windBtn,'https://www.windy.com/42.150/41.672'),link('act',t().weatherBtn,'https://www.google.com/search?q='+encodeURIComponent(t().weatherBtn)));
 }
 
+/* სწრაფი საერთო ძიება */
+function runQuickSearch(){
+  const q=$('quickInput').value.trim().toLowerCase();
+  const panel=$('quickPanel'),list=$('quickList');
+  if(!q){panel.hidden=true;return}
+  panel.hidden=false;
+  const hits=[];
+  data.places.forEach(x=>{
+    if([x.t,x.t_en,x.d,x.d_en].filter(Boolean).join(' ').toLowerCase().includes(q))
+      hits.push({sec:t().guideH2,title:pick(x,'t'),sub:pick(x,'d'),hash:'#gzamkvlevi'});
+  });
+  data.events.forEach(x=>{
+    if([x.t,x.t_en,x.d,x.d_en].filter(Boolean).join(' ').toLowerCase().includes(q))
+      hits.push({sec:t().evH2,title:pick(x,'t'),sub:pick(x,'d'),hash:'#afisha'});
+  });
+  contacts.forEach(x=>{
+    if([x.t,x.t_en,x.a,x.a_en,x.d,x.d_en,...(x.tel||[])].filter(Boolean).join(' ').toLowerCase().includes(q))
+      hits.push({sec:t().numH2,title:pick(x,'t'),sub:(pick(x,'a')||pick(x,'d')||'')+(x.tel?' · '+x.tel[0]:''),hash:'#nomrebi'});
+  });
+  data.market.forEach(x=>{
+    if([x.t,x.t_en,x.d,x.d_en].filter(Boolean).join(' ').toLowerCase().includes(q))
+      hits.push({sec:t().mktH2,title:pick(x,'t'),sub:pick(x,'d'),hash:'#bazari'});
+  });
+  city.forEach(x=>{
+    if([x[0],x[1],x[2]].join(' ').toLowerCase().includes(q))
+      hits.push({sec:t().trH2,title:`№${x[0]} · ${lang==='en'?x[2]:x[1]}`,sub:x[3],hash:'#transporti'});
+  });
+  $('quickCount').textContent=hits.length?t().quickFound(hits.length):t().quickNone;
+  list.replaceChildren();
+  hits.slice(0,12).forEach(h=>{
+    const li=el('li');
+    const a=el('a','q-card');a.href=h.hash;
+    a.append(el('span','q-badge',h.sec),el('b','',h.title));
+    if(h.sub)a.append(el('span','',h.sub));
+    li.append(a);list.append(li);
+  });
+}
+$('quickInput').addEventListener('input',runQuickSearch);
+
+/* თემის გადამრთველი */
+function updateThemeLabel(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  const isDark=cur==='dark'||(!cur&&matchMedia('(prefers-color-scheme:dark)').matches);
+  $('themeBtn').textContent=isDark?t().themeToLight:t().themeToDark;
+}
+function applyTheme(th){
+  if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);
+  else document.documentElement.removeAttribute('data-theme');
+  updateThemeLabel();
+}
+$('themeBtn').addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  const sysDark=matchMedia('(prefers-color-scheme:dark)').matches;
+  const next=cur?(cur==='dark'?'light':'dark'):(sysDark?'light':'dark');
+  applyTheme(next);
+  try{localStorage.setItem('potiTheme',next)}catch{}
+});
+
 /* შეთავაზება */
 $('fb').addEventListener('submit',e=>{
   e.preventDefault();const m=$('fbMsg').value.trim();
@@ -1512,8 +1418,8 @@ function renderNav(){
     '<path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>',
     '<path d="M3 9l2-6h14l2 6zM5 9v12h14V9M9 21v-7h6v7"/>',
     '<path d="M12 3a9 9 0 11-9 9M3 4v5h5M12 7v5l4 2"/>',
-    '<path d="M5 4h14a1 1 0 011 1v11H4V5a1 1 0 011-1zM4 11h16M7 19v2M17 19v2M7.500 15h.01M16.500 15h.01"/>',
-    '<path d="M12 3v2M4.200 7.200l1.400 1.400M19.800 7.200l-1.400 1.400M7 14a5 5 0 119.500-2A4 4 0 1117 20H8a3 3 0 01-1-6z"/>',
+    '<path d="M5 4h14a1 1 0 011 1v11H4V5a1 1 0 011-1zM4 11h16M7 19v2M17 19v2M7.5 15h.01M16.5 15h.01"/>',
+    '<path d="M12 3v2M4.2 7.2l1.4 1.4M19.8 7.2l-1.4 1.4M7 14a5 5 0 119.5-2A4 4 0 1117 20H8a3 3 0 01-1-6z"/>',
     '<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>'
   ];
   nav.replaceChildren(...t().nav.map(([href,title,sub],idx)=>{
@@ -1533,6 +1439,8 @@ function fillSelect(id,opts){
 function applyStaticLabels(){
   document.documentElement.lang=lang;
   document.title=t().title;
+  $('quickInput').placeholder=t().quickPh;
+  updateThemeLabel();
   document.querySelectorAll('.lang-opt').forEach(b=>{
     b.setAttribute('aria-pressed',b.dataset.lang===lang);
   });
@@ -1637,14 +1545,14 @@ function setLang(l){
   lang=l;
   applyStaticLabels();
   redrawAll();
+  if($('quickInput').value.trim())runQuickSearch();
   try{localStorage.setItem('potiLang',l)}catch{}
 }
 
-document.querySelector('.lang-switch').addEventListener('click',e=>{
-  const b=e.target.closest('.lang-opt');
-  if(!b)return;
-  setLang(b.dataset.lang);
+document.querySelectorAll('.lang-opt').forEach(b=>{
+  b.addEventListener('click',()=>setLang(b.dataset.lang));
 });
+try{applyTheme(localStorage.getItem('potiTheme'))}catch{applyTheme(null)}
 adminShow();
 addEventListener('hashchange',route);
 route();
@@ -1652,4 +1560,4 @@ setLang((()=>{try{return localStorage.getItem('potiLang')==='en'?'en':'ka'}catch
 </script>
 
 </body>
-</html>
+</html> 
